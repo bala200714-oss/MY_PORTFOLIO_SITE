@@ -259,7 +259,7 @@ export function JourneyZigzag3D() {
       {/* Rolling 3D Chrome & Glass Ring travelling smoothly along the zigzag on scroll */}
       <div
         ref={ringWrapRef}
-        className="pointer-events-none absolute left-1/2 top-0 z-20 h-44 w-44 will-change-transform md:h-52 md:w-52"
+        className="pointer-events-none absolute left-1/2 top-0 z-20 h-28 w-28 opacity-90 will-change-transform md:h-52 md:w-52 md:opacity-100"
         style={{ transform: 'translate3d(-50%, 0px, 0)' }}
       >
         <Canvas

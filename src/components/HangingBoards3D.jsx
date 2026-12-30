@@ -273,6 +273,7 @@ function HangingBoard3D({ board, index, mats, onOpen }) {
 }
 
 function HangingScene({ onOpen }) {
+  const isSmall = typeof window !== 'undefined' && window.innerWidth < 768;
   const { mats, cleanup } = useMemo(() => {
     const materials = {
       rail: new THREE.MeshStandardMaterial({ color: '#2B2622', metalness: 0.72, roughness: 0.34 }),
@@ -333,12 +334,13 @@ function HangingScene({ onOpen }) {
  * Click quickly to open the note detail modal.
  */
 export function HangingBoards3D({ onOpenPanel }) {
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   return (
-    <div className="relative h-[540px] w-full overflow-hidden rounded-3xl md:h-[600px]">
+    <div className="relative h-[420px] w-full overflow-hidden rounded-3xl sm:h-[500px] md:h-[600px]">
       <Canvas
         shadows
         dpr={[1, 1.45]}
-        camera={{ position: [0, -0.1, 8.6], fov: 40, near: 0.1, far: 40 }}
+        camera={{ position: [0, -0.1, isMobile ? 12.2 : 8.6], fov: isMobile ? 44 : 40, near: 0.1, far: 40 }}
         gl={{
           antialias: true,
           alpha: true,

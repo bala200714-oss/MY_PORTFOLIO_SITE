@@ -264,7 +264,7 @@ export function ProjectsCarousel3D() {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerLeave={onPointerUp}
-      className="relative flex h-[92vh] min-h-[620px] w-full cursor-grab select-none flex-col justify-between overflow-hidden bg-gradient-to-br from-[#FF763A] via-[#F25A1E] to-[#DC430B] active:cursor-grabbing"
+      className="relative flex h-[74vh] min-h-[490px] w-full cursor-grab select-none flex-col justify-between overflow-hidden bg-gradient-to-br from-[#FF763A] via-[#F25A1E] to-[#DC430B] active:cursor-grabbing md:h-[92vh] md:min-h-[620px]"
     >
       {/* Top minimal header */}
       <div className="pointer-events-none relative z-20 flex items-center justify-between px-6 py-6 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/90 md:px-10">
@@ -287,7 +287,12 @@ export function ProjectsCarousel3D() {
       <div className="absolute inset-0 z-10">
         <Canvas
           dpr={[1, 1.45]}
-          camera={{ position: [0, 0.2, 8.2], fov: 42, near: 0.1, far: 40 }}
+          camera={{
+            position: [0, 0.2, typeof window !== 'undefined' && window.innerWidth < 768 ? 11.4 : 8.2],
+            fov: 42,
+            near: 0.1,
+            far: 40,
+          }}
           gl={{
             antialias: true,
             alpha: true,

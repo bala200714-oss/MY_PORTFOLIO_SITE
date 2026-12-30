@@ -186,11 +186,16 @@ export function GlassChevronSection() {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      className="relative h-[86vh] min-h-[540px] w-full cursor-grab select-none overflow-hidden bg-[#F85410] active:cursor-grabbing"
+      className="relative h-[62vh] min-h-[400px] w-full cursor-grab select-none overflow-hidden bg-[#F85410] active:cursor-grabbing md:h-[86vh] md:min-h-[540px]"
     >
       <Canvas
         dpr={[1, 1.45]}
-        camera={{ position: [0, 0, 6.2], fov: 40, near: 0.1, far: 40 }}
+        camera={{
+          position: [0, 0, typeof window !== 'undefined' && window.innerWidth < 768 ? 8.0 : 6.2],
+          fov: 40,
+          near: 0.1,
+          far: 40,
+        }}
         gl={{
           antialias: true,
           powerPreference: 'high-performance',

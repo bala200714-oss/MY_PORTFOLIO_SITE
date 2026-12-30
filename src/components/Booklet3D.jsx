@@ -499,8 +499,11 @@ export function Booklet3D() {
             <div className="h-full w-full">
               <Canvas
                 shadows
-                dpr={[1, 1.85]}
-                camera={{ position: [0, 0.35, 5.4], fov: 38 }}
+                dpr={[1, 1.5]}
+                camera={{
+                  position: [0, 0.35, typeof window !== 'undefined' && window.innerWidth < 768 ? 9.2 : 5.4],
+                  fov: 38,
+                }}
                 gl={{
                   antialias: true,
                   alpha: true,

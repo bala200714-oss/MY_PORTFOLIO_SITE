@@ -537,16 +537,17 @@ function HouseCameraRig({ activeRoomId }) {
   const desiredPos = useMemo(() => new THREE.Vector3(0, 1.85, 8.2), []);
   const desiredLook = useMemo(() => new THREE.Vector3(0, 1.55, 0), []);
 
-  useFrame(({ camera }, delta) => {
+  useFrame(({ camera, size }, delta) => {
     const dt = Math.min(delta, 0.05);
     const activeRoom = ROOMS.find((r) => r.id === activeRoomId);
+    const isNarrow = size.width < 768;
 
     if (activeRoom) {
-      // Positioned cleanly inside the grand room so ALL 3 crisp wall frames fit with generous breathing room!
-      desiredPos.set(activeRoom.x, 2.1, -1.6);
+      // Pull back cleanly on narrow phones so ALL 3 crisp wall frames remain visible!
+      desiredPos.set(activeRoom.x, 2.1, isNarrow ? 1.4 : -1.6);
       desiredLook.set(activeRoom.x, 2.12, -8.3);
     } else {
-      desiredPos.set(0, 2.05, 7.35);
+      desiredPos.set(0, 2.05, isNarrow ? 11.4 : 7.35);
       desiredLook.set(0, 1.72, 0);
     }
 

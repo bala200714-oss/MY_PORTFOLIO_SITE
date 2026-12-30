@@ -140,7 +140,7 @@ function HeroStage({ deviceTier, revealed }) {
       >
         <PortraitCutout
           src={PROFILE.portraitHq}
-          className="hero-cutout-img h-[82vh] w-auto max-w-none md:h-[94vh]"
+          className="hero-cutout-img h-[66vh] w-auto max-w-none sm:h-[78vh] md:h-[94vh]"
         />
       </motion.div>
     </section>
