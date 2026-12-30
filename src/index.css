@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-ivory: #f7f5ef;
+    --ink: #171513;
+    --orange: #f15a24;
+    --orange-bright: #ff8657;
+  }
+
+  html {
+    background-color: var(--bg-ivory);
+    color: var(--ink);
+    font-family: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    scroll-behavior: auto;
+  }
+
+  p,
+  li,
+  span,
+  a,
+  button {
+    font-weight: 600;
+  }
+
+  h2,
+  h3,
+  h4,
+  strong {
+    font-weight: 800;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-ivory);
+  }
+}
+
+/* =========================================================
+   Warm Editorial Poster Background (White / Ivory / Orange)
+   ========================================================= */
+.hero-poster-bg {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.94) 0%, rgba(247, 243, 235, 0.88) 46%, #ece3d5 100%);
+}
+
+.hero-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(23, 21, 19, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 21, 19, 0.04) 1px, transparent 1px);
+  background-size: 88px 88px;
+}
+
+.hero-light-beam {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(241, 90, 36, 0.16) 0%, transparent 48%),
+    linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(241, 90, 36, 0.08) 44%,
+      rgba(255, 168, 120, 0.05) 56%,
+      transparent 76%
+    );
+  animation: beamDrift 9s ease-in-out infinite alternate;
+}
+
+@keyframes beamDrift {
+  0% {
+    opacity: 0.72;
+    transform: translateX(-2%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(2%);
+  }
+}
+
+/* =========================================================
+   Oversized Kinetic Marquee Name — BEHIND Portrait
+   ========================================================= */
+.hero-marquee-track {
+  animation: marqueeLeft 22s linear infinite;
+}
+
+.hero-marquee-track-reverse {
+  animation: marqueeRight 34s linear infinite;
+}
+
+.hero-marquee-word {
+  font-size: clamp(7.5rem, 23vw, 22rem);
+  line-height: 0.84;
+  letter-spacing: -0.025em;
+  color: #f15a24;
+  background-image: linear-gradient(180deg, #ff7a3d 0%, #f15a24 58%, #d44412 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 14px 28px rgba(241, 90, 36, 0.2));
+  white-space: nowrap;
+}
+
+.hero-marquee-sep {
+  font-size: 0.34em;
+  vertical-align: middle;
+  -webkit-text-fill-color: #171513;
+  opacity: 0.2;
+}
+
+.hero-marquee-ghost {
+  font-size: clamp(4.2rem, 11.5vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(23, 21, 19, 0.14);
+  white-space: nowrap;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* =========================================================
+   Foreground Cutout Portrait Depth & Crisp Contrast (GPU-Friendly)
+   ========================================================= */
+.hero-cutout-img {
+  filter: drop-shadow(0 20px 28px rgba(23, 21, 19, 0.22));
+  transform: translateZ(0);
+}
+
+/* Lenis smooth scrolling rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .hero-marquee-word {
+    font-size: clamp(5.8rem, 26vw, 9.5rem);
+  }
+  .hero-marquee-ghost {
+    font-size: clamp(3rem, 13vw, 5.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track,
+  .hero-marquee-track-reverse,
+  .hero-light-beam {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
