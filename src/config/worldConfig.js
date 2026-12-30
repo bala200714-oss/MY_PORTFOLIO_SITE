@@ -58,8 +58,10 @@ export const PROFILE = {
   role: 'Computer Science Student & Creative Frontend Developer',
   location: 'Tamil Nadu, India',
   email: 'bala200714@gmail.com',
-  github: 'https://github.com/balamurali',
-  linkedin: 'https://www.linkedin.com/in/bala-murali-a7b360407',
+  phone: '+91 9843830486',
+  github: 'https://github.com/bala200714-oss',
+  linkedin: 'https://www.linkedin.com/in/bala-murali-s-a7b360407?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+  instagram: 'https://www.instagram.com/___dark__bloom__?dmpr=MWppOTh1cDgwN3Vkbw==',
   portraitHq: './assets/bala-cutout.png',
   portraitSource: './assets/bala-portrait-source.jpg',
   education: {

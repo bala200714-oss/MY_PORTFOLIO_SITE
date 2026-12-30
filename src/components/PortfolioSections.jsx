@@ -597,7 +597,7 @@ export function PortfolioSections() {
             START A CONVERSATION <span>↗</span>
           </a>
 
-          <div className="mt-20 grid gap-8 border-t border-white/10 pt-10 md:grid-cols-3">
+          <div className="mt-20 grid gap-8 border-t border-white/10 pt-10 md:grid-cols-4">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
                 BASED IN
@@ -619,11 +619,22 @@ export function PortfolioSections() {
             </div>
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
+                PHONE
+              </p>
+              <a
+                href="tel:+919843830486"
+                className="mt-2 block font-sans text-sm uppercase tracking-wider transition-colors hover:text-[#FF7A3D]"
+              >
+                +91 98438 30486 ↗
+              </a>
+            </div>
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">
                 ELSEWHERE
               </p>
-              <div className="mt-2 flex gap-6 font-sans text-sm uppercase tracking-wider">
+              <div className="mt-2 flex flex-wrap gap-5 font-sans text-sm uppercase tracking-wider">
                 <a
-                  href="https://github.com/balamurali"
+                  href="https://github.com/bala200714-oss"
                   target="_blank"
                   rel="noreferrer"
                   className="transition-colors hover:text-[#FF7A3D]"
@@ -631,12 +642,20 @@ export function PortfolioSections() {
                   GITHUB ↗
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/bala-murali-a7b360407"
+                  href="https://www.linkedin.com/in/bala-murali-s-a7b360407?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                   target="_blank"
                   rel="noreferrer"
                   className="transition-colors hover:text-[#FF7A3D]"
                 >
                   LINKEDIN ↗
+                </a>
+                <a
+                  href="https://www.instagram.com/___dark__bloom__?dmpr=MWppOTh1cDgwN3Vkbw=="
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition-colors hover:text-[#FF7A3D]"
+                >
+                  INSTAGRAM ↗
                 </a>
               </div>
             </div>
